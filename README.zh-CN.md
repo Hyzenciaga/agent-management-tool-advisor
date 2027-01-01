@@ -2,15 +2,20 @@
 
 [![English](.github/badges/en.svg)](README.md) [![简体中文](.github/badges/zh.svg)](README.zh-CN.md)
 
-**根据你的订阅、项目和设备，帮你选合适的 Agent 管理工具。**
+**让你的 Agent 结合当前项目和主力开发环境，判断用现成功能、选管理工具，还是自己搭。**
 
-你订阅了哪些 AI 服务？几个 Agent 怎么分工、同时跑多少个项目？离开工位后，要从哪台设备接手哪台电脑上的任务？Agent Management Tool Advisor 会结合这些需求，对比 [Orca](https://github.com/stablyai/orca)、[T3 Code](https://github.com/pingdotgg/t3code)、[Multica](https://github.com/multica-ai/multica) 等项目，推荐适合你的方案，说明取舍，并给出一个能用实际任务验证的办法。
+Advisor 内置两份调研。你的 Agent 可以直接对照，通常只需补查与你的版本或权限有关的差异。
 
-如果现有工具就够用，Advisor 会告诉你怎么配。需要自己做工具时，它会给你的编程 Agent 一份开发方案，列出能复用的功能、要对接的接口、需要补写的部分和验收方法。
+- **[开发环境与接口](references/runtime.md)**　比较 Codex、Antigravity、Claude Code、Claude Desktop 和 DeepSeek Harness。区分 CLI、聊天、桌面与 SDK，说明忙时消息何时送达、哪些上下文会保留、谁在等批准，以及结果怎么回到原任务。
+- **[管理工具与开源项目](references/choices.md)**　以 [Orca](https://github.com/stablyai/orca) 为参照，整理 [T3 Code](https://github.com/pingdotgg/t3code)、[Multica](https://github.com/multica-ai/multica) 等 24 个项目的适用场景、接入条件与局限。
+
+例如，想让另一个助手审代码时，能调用同一款模型、能看到未提交的改动、能把意见送回原来的对话，是三件需要分别确认的事。现成工具做不到时，Advisor 可以给你的 Agent 一份开发方案，列出能复用的接口、需要补写的部分和验收方法。
+
+> 根据当前项目和你已有的相关记忆，帮我选最合适的做法。只问会改变结论的问题。
 
 ## 快速开始
 
-下面两种安装方式任选一种。
+支持项目目录的编程助手，下面两种方式任选一种。Claude Desktop 聊天和 Cowork 请直接看[桌面端安装](#claude-desktop)。
 
 ### 1. 命令安装
 
@@ -30,6 +35,12 @@ npx skills add Hyzenciaga/agent-management-tool-advisor
 请从 https://github.com/Hyzenciaga/agent-management-tool-advisor 安装这个 Skill，只装到当前项目里你能识别的技能目录，保留已有的本地修改，装好后检查 SKILL.md 和 references/ 是否齐全，并告诉我怎么调用。
 ```
 
+### Claude Desktop
+
+**聊天和 Cowork**　[下载仓库](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip)，解压后去掉文件夹名称末尾的 `-main`。将含 `SKILL.md`、`references/` 和 `agents/` 的整个文件夹压成 ZIP。按[官方说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)在 Plugins → Add → Upload plugin 上传并启用。旧界面走 Customize → Skills。需启用代码执行与文件创建，组织设置可能限制使用。
+
+**Code 入口**　按 Claude Code 的项目方式安装，确认技能在实际执行任务的机器和目录里可见。上传聊天技能不会替你授权本地文件夹。
+
 ## 试一次
 
 | 你用的工具 | 输入 |
@@ -37,12 +48,13 @@ npx skills add Hyzenciaga/agent-management-tool-advisor
 | Codex CLI / IDE | `$agent-management-tool-advisor` |
 | Claude Code | `/agent-management-tool-advisor` |
 | Antigravity / DSH Web | `/agent-management-tool-advisor` |
+| Claude Desktop 聊天 / Cowork | 在对话中点名 Agent Management Tool Advisor |
 
-调用后，说说你上次遇到的麻烦和限制。
+在当前项目中直接调用即可。Advisor 优先使用当前任务、已授权的项目说明与测试入口，以及宿主可用的相关记忆。它不会扫描其他项目、翻私人聊天或自动安装推荐的软件。没有文件权限时可以只给一句脱敏描述。
 
-> 我用 Claude Code，午饭时偶尔想用手机批准电脑上正在跑的任务。电脑能一直在线。能用原来的工具解决吗？给我一个能验证的办法。
+> 我主要用 Claude Code，午饭时想用手机批准正在跑的任务，电脑会一直开着。
 
-Advisor 可以直接建议你**继续用现有工具**。它只做分析，不会自动安装推荐的软件或启动其他助手。
+默认只给一个建议、理由和验证办法。现有功能够用就停。需要开发计划时再说「把缺的这一步写成我的 Agent 可以实现的任务」。
 
 | 你遇到的情况 | Advisor 会帮你判断 |
 | --- | --- |

@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Management Tool Advisor"
-  short_description: "先判断一个助手能否做完，再按真实缺口选工具、组合或二开"
-  default_prompt: "请用 $agent-management-tool-advisor 分析我描述的这次任务，先判断一个助手是否足够。够用就告诉我最短做法和验收点，有缺口再选方案。只读分析，不安装或改设置。"
+  short_description: "结合当前项目和主力开发环境，比较原生功能、管理工具与定制方案"
+  default_prompt: "请用 $agent-management-tool-advisor 结合当前项目和可用的相关记忆，给我一个最合适的做法和验证办法。只问会改变结论的问题，只分析，不安装或改设置。"

@@ -44,7 +44,7 @@ Codex 和 Claude Code 有具名集成。看似同样的聊天框，[Antigravity 
 
 ## Magpie · 管请求走哪个模型、哪个可用账户
 
-先问清费用高在哪里。若只有一个够用的套餐，先统计一次合格交付花了几轮。若反复手切服务，[Magpie 的模型网关和路由组](https://github.com/yetone/magpie/blob/f7f7387efef31755507354011a6c0d541d3f25a4/README.zh-CN.md#L38-L86)可在符合条件的账户或模型之间切换，只有一路时没有备用。清单列有 Claude Code、Codex、Antigravity CLI、DeepSeek Harness。这里讨论的是请求配置，不能从路由成功推导原会话、工具权限或模型能力一起迁移。
+先用现有信息判断费用花在哪里。若只有一个够用的套餐，先统计一次合格交付花了几轮。若反复手切服务，[Magpie 的模型网关和路由组](https://github.com/yetone/magpie/blob/f7f7387efef31755507354011a6c0d541d3f25a4/README.zh-CN.md#L38-L86)可在符合条件的账户或模型之间切换，只有一路时没有备用。清单列有 Claude Code、Codex、Antigravity CLI、DeepSeek Harness。这里讨论的是请求配置，不能从路由成功推导原会话、工具权限或模型能力一起迁移。
 
 这会增加一处能接触请求内容和账户信息的组件。先核对订阅方的使用条件、账户发现设置、备用服务以及哪些字段会发送到哪里。按仓库说明，提示词脱敏需主动开启。严格限定服务商或不许读登录信息时，先保留现有入口。MIT 仓库的[集成说明](https://github.com/yetone/magpie/blob/f7f7387efef31755507354011a6c0d541d3f25a4/docs/integrating.md)区分新增模型来源和网关中间件，前者接供应方，后者可处理请求响应，都不能想当然代管其他 App 的配置。
 

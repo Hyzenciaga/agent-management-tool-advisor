@@ -1,21 +1,25 @@
-# 四款开发工具怎样续接会话、远程操作和加载 Skill
+# 五种开发环境怎样续接会话、远程操作和加载 Skill
 
-核对日期为 2027 年 1 月 1 日。以下依据官方文档和公开源码整理，未在四款应用里登录试跑。功能还会受版本、账号、管理员设置和项目权限影响。DSH 部分核对到了具体预发布版本。
+核对日期为 2027 年 1 月 1 日。以下依据官方文档和公开源码整理，未在五种环境里登录试跑。功能还会受版本、账号、管理员设置和项目权限影响。DSH 部分核对到了具体预发布版本。
+
+先按[消息时机和任务流转](runtime.md)区分具体入口。Claude Desktop 的普通对话、Cowork 和 Code 要分别看。
 
 ## 先把包放对地方
 
-解压后找到直接含有 `SKILL.md` 的 `agent-management-tool-advisor/`，连同配套文件整夹复制。下表的路径都是放它的**上一级目录**。项目路径从项目根目录算起，`~` 指运行工具的用户主目录。每款工具只选一处，避免同名副本混用。
+支持项目目录的客户端，解压后找到直接含有 `SKILL.md` 的 `agent-management-tool-advisor/`，连同配套文件整夹复制。下表的路径都是放它的**上一级目录**。项目路径从项目根目录算起，`~` 指运行工具的用户主目录。每款工具只选一处，避免同名副本混用。
 
 | 工具 | 仅当前项目 | 当前用户的多个项目 | 在交互输入框里点名 |
 | --- | --- | --- | --- |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | `~/.agents/skills/` | CLI 或 IDE 输入 `$agent-management-tool-advisor`，ChatGPT 桌面端用 `@` 选择 |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `~/.claude/skills/` | `/agent-management-tool-advisor` |
+| [Claude Desktop 聊天与 Cowork](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | 在客户端上传技能 ZIP | 按账号和组织设置启用 | 用自然语言点名 Advisor，查看是否调用 |
+| [Claude Desktop 的 Code 入口](https://code.claude.com/docs/en/desktop) | 按 Claude Code 所选运行环境查项目 | 以执行端为准 | 核对该会话能否发现技能 |
 | [Google Antigravity](https://antigravity.google/docs/skills/) | `.agents/skills/` | `~/.gemini/config/skills/` 或 `~/.agents/skills/` | App 或 CLI 输入 `/agent-management-tool-advisor` |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/packages/skill/skill-filesystem/README.md) | `.dsh/skills/` 或 `.agents/skills/` | `~/.dsh/skills/` 或 `~/.agents/skills/` | Web 输入 `/agent-management-tool-advisor` |
 
 例如，在同一个 Git 仓库里，Codex、Antigravity 和 DSH 可共用 `.agents/skills/agent-management-tool-advisor/SKILL.md`。Claude Code 另放一份到 `.claude/skills/agent-management-tool-advisor/SKILL.md`。只给其中一款用时，留意共享目录也会被其他工具发现。
 
-**第一次只做选型。** 在确认加载后，接着输入“我在电脑写稿，出门想用手机看进度和批准操作，偶尔请第二家复核。请先列出还需要问我的信息，不安装、不改配置、不启动其他工具。”能在菜单里选中名称，只证明发现了这个包。再看工具是否打开了对应的 `SKILL.md`，能否按其中的步骤追问。
+**第一次只做选型。** 试说“根据当前项目和已有偏好，建议我保留或调整哪一步。只问会改变结论的问题。”确认结果引用了正确的工作区；若客户端无法读项目，不能虚构文件依据。
 
 **只有普通聊天框时**，若入口不能读取本机目录，可以上传或粘贴 `SKILL.md` 正文，按需附上它引用的材料，请它只按文字做选型。这样能试问答流程，无法凭这一步取得本机文件、命令或其他会话的权限。
 
@@ -40,6 +44,14 @@
 **想让另一个助手复核。** [子代理](https://code.claude.com/docs/en/sub-agents)在当前任务内分工。需要并行时看[后台子代理](https://code.claude.com/docs/en/sub-agents#run-subagents-in-foreground-or-background)，先核两个目录能否分别读写、授权请求回到哪里、子任务是否能独立验收。如果共享文件或前后依赖尚未解开，保留单助手分步执行。若另一个 Claude 会话已经开着，新版可用 [`@会话名`](https://code.claude.com/docs/en/cross-session-messaging) 指定收件方传文字，对方按自己的权限处理。可先用 `/peers` 查是否具备这项能力。它与默认关闭的实验性 [Agent Teams](https://code.claude.com/docs/en/agent-teams) 分属两项功能。跨厂商可以另装 [OpenAI 官方插件](https://github.com/openai/codex-plugin-cc)，用 `/codex:review` 调本机已授权的 Codex 做只读评审，`/codex:transfer` 会建立可继续的 Codex 线程。反向对接时，[`claude mcp serve`](https://code.claude.com/docs/en/mcp) 只提供工具，逐次确认由调用端负责。
 
 **最小检验。** 在交互终端选 `/agent-management-tool-advisor`，用 `/status` 记下测试会话 ID。退出后按 ID 恢复，核对上轮追问是否保留。若目标是手机接手，先验证回复能否回到原终端。若要求真正审批，在隔离测试目录让原终端发起两次无害的确认请求。第一次手机拒绝，核对没有执行。第二次手机同意，核对只执行了一次。收到推送、显示对话或仅能回复文字都不足以证明能批这项操作。
+
+## Claude Desktop
+
+**安装。** [自定义技能](https://support.claude.com/en/articles/12512180-use-skills-in-claude)需要启用代码执行及文件创建，组织可限制功能。下载本仓库后先解压，去掉目录名末尾的 `-main`。将包含 `SKILL.md`、`references/` 和 `agents/` 的单个 `agent-management-tool-advisor/` 文件夹压成 ZIP，避免双层嵌套。已有单文件夹版 ZIP 可以直接使用。进入 Plugins → Add → Upload plugin，这条路径按官方自定义 Skill 指引上传技能文件夹 ZIP，不需要为此编写插件清单。旧界面走 Customize → Skills → + → Create skill → Upload a skill。确认出现在个人列表中并启用。安装在终端项目中的技能不会因此自动出现在聊天中。
+
+**执行入口。** 聊天与 Cowork 按[账号界面](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)选择。使用明确授予的文件夹或项目资料，不能把聊天中提及的路径当作读取权限。做开发任务时查看 [Code 桌面应用](https://code.claude.com/docs/en/desktop)所选运行主机和项目。若在远程环境，先确认那一侧能读到项目级 Skill。CLI 与桌面交接另见上节。
+
+**最小检验。** 先用自然语言点名 Advisor，要求只按当前项目推荐。若只有聊天权限，给一段脱敏说明；若已连接测试目录，让它指出一条 README 中的验收规则。对方能说出规则，只证明本次能读材料。若要控制电脑上的另一条会话，按[流转核验](runtime.md)另测。
 
 ## Google Antigravity
 
