@@ -54,9 +54,9 @@ Expect a recommendation, a reason and one check. If the current setup is enough,
 
 | What gets in your way? | What Advisor checks |
 | --- | --- |
-| Multiple agents | Would independent work save more time than handoffs and review cost? |
-| Multiple subscriptions | Which tools can use the plans you already pay for? |
-| Multiple projects | Can you spot the session waiting for a reply without opening every window? |
+| [Multiple agents](references/selection.md#2-单独判断需要几个执行者) | Would independent work save more time than handoffs and review cost? |
+| [Multiple subscriptions](references/choices.md#多订阅与计费) | Which tools can use the plans you already pay for? |
+| [Multiple projects](references/choices.md#多项目与工作台) | Can you spot the session waiting for a reply without opening every window? |
 | [Remote access from a laptop and phone](references/remote-access.md) | How can I keep tasks running at home, work remotely from my laptop and use my phone to track progress and approve actions? |
 
 ## Development environments and tools
@@ -71,8 +71,8 @@ Checked 2027-01-01 · [Versions and sources](references/versions.md) · [Client 
 | Claude Desktop | [v20.12914.0](https://claude.com/docs/cowork/changelog) |
 | DeepSeek Harness | [v0.4.1-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1) (alpha) |
 
-<details>
-<summary>View all 25 tools and reference versions</summary>
+<details open>
+<summary><strong>25 tools and reference versions</strong></summary>
 
 | Use case | Tools and versions |
 | --- | --- |

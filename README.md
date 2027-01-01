@@ -54,9 +54,9 @@ npx skills add Hyzenciaga/agent-management-tool-advisor
 
 | 你遇到的情况 | Advisor 会帮你判断 |
 | --- | --- |
-| 多 Agent | 分头做省下的时间，够不够抵消传话和复核的成本？ |
-| 多订阅 | 想用的工具能不能接上已经付费的订阅？ |
-| 多项目 | 能不能不挨个打开窗口，就看出哪个任务在等你回复？ |
+| [多 Agent](references/selection.md#2-单独判断需要几个执行者) | 分头做省下的时间，够不够抵消传话和复核的成本？ |
+| [多订阅](references/choices.md#多订阅与计费) | 想用的工具能不能接上已经付费的订阅？ |
+| [多项目](references/choices.md#多项目与工作台) | 能不能不挨个打开窗口，就看出哪个任务在等你回复？ |
 | [多台电脑与手机远控](references/remote-access.md) | 任务一直在家里的主机上跑，出门怎么用笔记本远程开发、用手机看进度和审批？ |
 
 ## 已整理的开发环境和工具
@@ -71,8 +71,8 @@ npx skills add Hyzenciaga/agent-management-tool-advisor
 | Claude Desktop | [v20.12914.0](https://claude.com/docs/cowork/changelog) |
 | DeepSeek Harness | [v0.4.1-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1) (alpha) |
 
-<details>
-<summary>查看 25 个工具及参考版本</summary>
+<details open>
+<summary><strong>25 个工具及参考版本</strong></summary>
 
 | 用途 | 工具与版本 |
 | --- | --- |

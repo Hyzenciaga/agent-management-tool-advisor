@@ -2,7 +2,7 @@
 
 先在[原生入口](runtime.md)确认现有能力。只查与剩余需求相关的行，按选项的实际差异选择详情。涉及指定开发环境时再核对[接入方式](compatibility.md)。下表列出可调查的路径，各项仍受对应版本、主机、登录和权限约束。
 
-## 终端、项目与开发工作台
+## 多项目与工作台
 
 | 需要完成的操作 | 先查现有做法 | 有缺口时按条件选择 |
 | --- | --- | --- |
@@ -33,11 +33,18 @@
 | 保留各自上下文并自动交回应答 | 区分新建子任务、唤醒已有会话和仅传消息 | 已有线程绑定看 [Codex Host](tools/codex-host.md)。常驻 Bot 请求与答复看 [Codync](tools/codync.md)。受管任务完成回报看 [Orca](tools/orca.md) |
 | 按负责人推进工单、保留复核记录 | 已有工单系统和人工验收是否够用 | 按任务分派给运行器看 [Multica](tools/multica.md)。要求验收证据先看已有 CI，再对照 [RigLock](tools/riglock.md) |
 
-## 订阅、上下文与记忆
+## 多订阅与计费
 
 | 需要完成的操作 | 先查现有做法 | 有缺口时按条件选择 |
 | --- | --- | --- |
-| 多个订阅只想看额度 | [Codex](ade/codex.md) 用 `/status` 或 Usage，[Claude Code](ade/claude-code.md) 和 [Antigravity](ade/antigravity.md) 用 `/usage`，先核对登录方式 | 已在用多 Bot 时可查 [Codync](tools/codync.md) 的账号额度覆盖。只有需要路由请求且服务方允许时才查 [Magpie](tools/magpie.md) |
+| 沿用已经付费的订阅 | 先核对工具调用的是已登录的原生客户端，还是需要另填 API 密钥。核实当前账号、套餐和实际扣费方 | 用[接入方式对照](compatibility.md)定位工具，再查对应开发环境的「账号与用量」。支持同名模型不能证明可以复用订阅。计费方式不明时，保留原入口 |
+| 只查看剩余额度 | [Codex](ade/codex.md) 用 `/status` 或 Usage，[Claude Code](ade/claude-code.md) 和 [Antigravity](ade/antigravity.md) 用 `/usage`，先核对登录方式 | 已在用多 Bot 时可查 [Codync](tools/codync.md) 的账号额度覆盖 |
+| 在多个账号或模型之间切换请求 | 确认每条路径允许的认证方式、计费和数据范围 | 仅在服务方允许且可接受中间服务时评估 [Magpie](tools/magpie.md)，核对备用路径实际使用的账号 |
+
+## 上下文与记忆
+
+| 需要完成的操作 | 先查现有做法 | 有缺口时按条件选择 |
+| --- | --- | --- |
 | 找历史决定的原始出处 | 项目决策记录或原客户端搜索 | 多端本地索引与交接包看 [déjà vu](tools/deja-vu.md)。先确认哪些数据可被索引 |
 | 跨会话保留有效规则或步骤 | 项目约定、版本化脚本和测试 | 跨客户端管理记忆看 [Mnemon](tools/mnemon.md)。个人多端入口、长期偏好和重复步骤看 [Hermes Agent](tools/hermes-agent.md) |
 
