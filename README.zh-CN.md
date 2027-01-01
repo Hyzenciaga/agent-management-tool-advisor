@@ -2,7 +2,11 @@
 
 [![English](.github/badges/en.svg)](README.md) [![简体中文](.github/badges/zh.svg)](README.zh-CN.md)
 
-**你需要再开一个 Agent，换个管理工具，还是改一下现有设置就够了？** 把上次最费劲的那一步告诉 Advisor。它会先查手头的工具能做到什么。确实有缺口，再帮你选方案，给一个能验证效果的小测试。
+**根据你的订阅、项目和设备，帮你选合适的 Agent 管理工具。**
+
+你订阅了哪些 AI 服务？几个 Agent 怎么分工、同时跑多少个项目？离开工位后，要从哪台设备接手哪台电脑上的任务？Agent Management Tool Advisor 会结合这些需求，对比 [Orca](https://github.com/stablyai/orca)、[T3 Code](https://github.com/pingdotgg/t3code)、[Multica](https://github.com/multica-ai/multica) 等项目，推荐适合你的方案，说明取舍，并给出一个能用实际任务验证的办法。
+
+如果现有工具就够用，Advisor 会告诉你怎么配。需要自己做工具时，它会给你的编程 Agent 一份开发方案，列出能复用的功能、要对接的接口、需要补写的部分和验收方法。
 
 ## 快速开始
 
@@ -52,6 +56,8 @@ Advisor 可以直接建议你**继续用现有工具**。它只做分析，不�
 Codex、Antigravity 和 DSH Web 查项目里的 `.agents/skills/`，Claude Code 查 `.claude/skills/`。打开里面的 `agent-management-tool-advisor/`，确认能看到 `SKILL.md` 和 `references/`。手动安装也可以[下载仓库](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip)，解压后去掉文件夹名末尾的 `-main`，再把整个文件夹放进对应目录。
 
 [选型规则](SKILL.md) · [各工具的安装位置和版本限制](references/native.md) · [候选项目对比](references/choices.md)
+
+[agents/openai.yaml](agents/openai.yaml) 是 OpenAI 客户端的可选配置，用来显示名称、短简介和默认提示词。各端共用的选型规则在 [SKILL.md](SKILL.md)。
 
 ## 推荐自己的项目
 

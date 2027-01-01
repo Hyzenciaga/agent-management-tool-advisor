@@ -2,7 +2,11 @@
 
 [![English](.github/badges/en.svg)](README.md) [![简体中文](.github/badges/zh.svg)](README.zh-CN.md)
 
-**Do you need another agent, a better way to manage the ones you have, or just a small change to your setup?** Describe the last task that slowed you down. Advisor checks what your current tools can do first. If there’s still a gap, it suggests a way to close it and a quick test to see if it helped.
+**Choose an agent management tool that fits your projects, subscriptions and devices.**
+
+Agent Management Tool Advisor helps you compare [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code), [Multica](https://github.com/multica-ai/multica) and other tools. Tell it which AI services you subscribe to, how your agents divide work across projects, and which machines you need to access remotely. It recommends a setup, explains the trade-offs and gives you a task to test it on.
+
+If your existing tools cover the job, Advisor shows you how to use them. If you need a custom tool, it outlines what your coding agent can reuse, which APIs to connect and what to build and test.
 
 ## Quick Start
 
@@ -52,6 +56,8 @@ Advisor can recommend **keeping your current setup**. It only gives advice. It w
 Look for `agent-management-tool-advisor/SKILL.md` and the adjacent `references/` directory under `.agents/skills/` for Codex, Antigravity and DSH Web, or `.claude/skills/` for Claude Code. If you prefer a manual install, copy the [downloaded repository](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip) into that location after extracting it and removing the `-main` suffix from the folder name.
 
 The [decision rules](SKILL.md), [client notes](references/native.md) and [comparison tables](references/choices.md) are in Chinese. You can ask for your recommendation in English.
+
+The optional [agents/openai.yaml](agents/openai.yaml) sets the display name, short description and suggested prompt in OpenAI clients. The selection rules live in [SKILL.md](SKILL.md).
 
 ## Recommend a project
 
