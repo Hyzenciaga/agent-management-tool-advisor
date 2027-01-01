@@ -11,35 +11,26 @@ Advisor includes two research guides so your agent can start with the relevant f
 
 For a code review, calling a model, seeing uncommitted changes and sending feedback to the original conversation are three separate capabilities. If no tool covers the handoff, Advisor can outline which interfaces to reuse, what to build and how to test it.
 
-> Use this project and any relevant context you already have to recommend a setup. Only ask if the answer would change your recommendation.
-
 ## Quick Start
 
-For clients that load project skills, choose either method below. For Claude Desktop chat or Cowork, skip to [desktop installation](#claude-desktop).
+Send this to the AI assistant you use.
 
-### 1. Run a command
+```text
+Install the skill from https://github.com/Hyzenciaga/agent-management-tool-advisor for this client, prefer project scope, preserve local edits and verify that you can invoke it. If you need my help, give me only the next manual step.
+```
 
-From your project root, run this with Node.js and npm installed.
+<details>
+<summary>Install from the command line instead</summary>
+
+Run this from the project root with Node.js and npm installed.
 
 ```sh
 npx skills add Hyzenciaga/agent-management-tool-advisor
 ```
 
-If the [Skills CLI](https://github.com/vercel-labs/skills) prompts you, choose your coding assistant and project scope. To target Claude Code explicitly, append `-a claude-code`. Verify the installation paths below.
+If the [Skills CLI](https://github.com/vercel-labs/skills) prompts you, select your client and project scope. Append `-a claude-code` to target Claude Code. See [installation notes](references/native.md) for other clients.
 
-### 2. Ask your AI to install it
-
-Paste this into a coding assistant that can access GitHub and write to your project.
-
-```text
-Install the skill from https://github.com/Hyzenciaga/agent-management-tool-advisor for your current client in this project only, preserve any existing local edits, then verify SKILL.md and references/ and show me how to invoke it.
-```
-
-### Claude Desktop
-
-**Chat and Cowork** — [Download the repository](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip), extract it and remove the folder’s `-main` suffix. Zip the entire folder containing `SKILL.md`, `references/` and `agents/`. Use Plugins → Add → Upload plugin, or Customize → Skills in the older interface. Check that the skill is enabled. [Claude’s guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) covers code execution, file creation and organization settings.
-
-**Code** — Follow the Claude Code project instructions and check the machine and directory that run the session. Uploading a chat skill does not give it access to your folders.
+</details>
 
 ## Try it
 
@@ -63,13 +54,34 @@ Expect a recommendation, a reason and one check. If the current setup is enough,
 | Multiple projects | Can you spot the session waiting for a reply without opening every window? |
 | Multiple machines | Can you return to the running task from another device? |
 
-### Check the installation
+## Development environments and tools
 
-Look for `agent-management-tool-advisor/SKILL.md` and the adjacent `references/` directory under `.agents/skills/` for Codex, Antigravity and DSH Web, or `.claude/skills/` for Claude Code. If you prefer a manual install, copy the [downloaded repository](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip) into that location after extracting it and removing the `-main` suffix from the folder name.
+Checked 2027-01-01 · [Versions and sources](references/versions.md) · [Client behavior](references/runtime.md) · [Tool comparison](references/choices.md)
 
-The [decision rules](SKILL.md), [client notes](references/native.md) and [comparison tables](references/choices.md) are in Chinese. You can ask for your recommendation in English.
+| Development environment | Reference version |
+| --- | --- |
+| Codex | CLI [v0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0) |
+| Antigravity | App [v2.43.1](https://antigravity.google/docs/changelog/) · CLI [v1.6.7](https://antigravity.google/docs/changelog/?tab=cli) |
+| Claude Code | [v2.1.358](https://github.com/anthropics/claude-code/releases/tag/v2.1.358) |
+| Claude Desktop | [v20.12914.0](https://claude.com/docs/cowork/changelog) |
+| DeepSeek Harness | [v0.4.1-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1) (alpha) |
 
-The optional [agents/openai.yaml](agents/openai.yaml) sets the display name, short description and suggested prompt in OpenAI clients. The selection rules live in [SKILL.md](SKILL.md).
+<details>
+<summary>View all 25 tools and reference versions</summary>
+
+| Use case | Tools and versions |
+| --- | --- |
+| Workspaces | Orca [v1.4.329](https://github.com/stablyai/orca/releases/tag/v1.4.329) · T3 Code [v0.1.18](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) · Workmoor [0.1.21](https://github.com/Dannieeth/workmoor/blob/40fe29044f83a42d36d5a8a31bd990694b267738/apps/desktop/package.json) · Paseo [v0.23.3](https://github.com/getpaseo/paseo/releases/tag/v0.23.3) · Kettu [v0.2.4](https://github.com/KettuAI/Kettu/releases/tag/v0.2.4) |
+| Editors and terminals | Herdr [0.1.21](https://github.com/herdrdev/herdr-app/blob/c42f0c057fad334580d554fe04acb6085ef35fcd/CHANGELOG.md) · Okena [v0.50.1](https://github.com/contember/okena/releases/tag/v0.50.1) · Alma [0.4.3250](https://github.com/yetone/alma/blob/1cbd573bf4e6d80d50cabf693fad7a95ac470a6a/package.json) · Zed [v1.33.0](https://github.com/zed-industries/zed/releases/tag/v1.33.0) · tmux [3.8b](https://github.com/tmux/tmux/releases/tag/3.8b) · kitty [v0.51.1](https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1) |
+| Collaboration and dispatch | Multica [v0.19.2](https://github.com/multica-ai/multica/releases/tag/v0.19.2) · Codex Host [v0.71.0](https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.71.0) · Orchbee [v0.1.0-beta.38](https://github.com/i-need-token/orchbee/releases/tag/v0.1.0-beta.38) · Codync [v2.67.0](https://github.com/leepokai/Codync/releases/tag/v2.67.0) · Larkline [v0.10.0](https://github.com/luozhouyang/larkline/releases/tag/v0.10.0) · acpx [v0.28.0](https://github.com/openclaw/acpx/releases/tag/v0.28.0) |
+| Assistants and interfaces | OpenCode [v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0) · OpenClaw [v2026.12.26](https://github.com/openclaw/openclaw/releases/tag/v2026.12.26) · Hermes Agent [v1.1.2](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2) · 知了 Desktop AI [v0.20.2](https://github.com/eccstartup/desktop-ai/releases/tag/v0.20.2) |
+| Checks, routing and memory | RigLock [v0.6.0](https://github.com/Wilson1030/riglock/releases/tag/v0.6.0) · Magpie [v0.1.8189](https://github.com/yetone/magpie/releases/tag/v0.1.8189) · déjà vu [v0.27.1](https://github.com/vshulcz/deja-vu/releases/tag/v0.27.1) · Mnemon [v1.0.1](https://github.com/mnemon-dev/mnemon/releases/tag/v1.0.1) |
+
+</details>
+
+Herdr uses its changelog. Alma and Workmoor use package manifests. See the source notes for the scope of each check.
+
+[Decision rules](SKILL.md) · [Installation and usage](references/native.md) · The detailed reference notes are in Chinese. You can request a recommendation in English.
 
 ## Recommend a project
 

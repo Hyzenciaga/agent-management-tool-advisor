@@ -11,35 +11,26 @@ Advisor 内置两份调研。你的 Agent 可以直接对照，通常只需补�
 
 例如，想让另一个助手审代码时，能调用同一款模型、能看到未提交的改动、能把意见送回原来的对话，是三件需要分别确认的事。现成工具做不到时，Advisor 可以给你的 Agent 一份开发方案，列出能复用的接口、需要补写的部分和验收方法。
 
-> 根据当前项目和你已有的相关记忆，帮我选最合适的做法。只问会改变结论的问题。
-
 ## 快速开始
 
-支持项目目录的编程助手，下面两种方式任选一种。Claude Desktop 聊天和 Cowork 请直接看[桌面端安装](#claude-desktop)。
+把下面这句话发给你正在用的 AI 助手。
 
-### 1. 命令安装
+```text
+请从 https://github.com/Hyzenciaga/agent-management-tool-advisor 为当前客户端安装这个 Skill，优先只装到当前项目，保留已有修改，验证能否调用。如果需要我手动操作，只告诉我下一步。
+```
 
-电脑上需要有 Node.js 和 npm。在项目根目录运行下面这条命令。
+<details>
+<summary>也可以用命令安装</summary>
+
+在项目根目录运行，需有 Node.js 和 npm。
 
 ```sh
 npx skills add Hyzenciaga/agent-management-tool-advisor
 ```
 
-如果 [Skills CLI](https://github.com/vercel-labs/skills) 弹出选择菜单，选你正在用的编程助手和当前项目范围。想明确指定 Claude Code，可以在命令末尾加上 `-a claude-code`。装好后按下文核对目录。
+如果 [Skills CLI](https://github.com/vercel-labs/skills) 提示选择，选当前客户端和项目范围。指定 Claude Code 可在末尾加 `-a claude-code`。其他入口见[安装说明](references/native.md)。
 
-### 2. 让 AI 帮你安装
-
-把这句话发给能访问 GitHub、能写入当前项目的编程助手。
-
-```text
-请从 https://github.com/Hyzenciaga/agent-management-tool-advisor 安装这个 Skill，只装到当前项目里你能识别的技能目录，保留已有的本地修改，装好后检查 SKILL.md 和 references/ 是否齐全，并告诉我怎么调用。
-```
-
-### Claude Desktop
-
-**聊天和 Cowork**　[下载仓库](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip)，解压后去掉文件夹名称末尾的 `-main`。将含 `SKILL.md`、`references/` 和 `agents/` 的整个文件夹压成 ZIP。按[官方说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)在 Plugins → Add → Upload plugin 上传并启用。旧界面走 Customize → Skills。需启用代码执行与文件创建，组织设置可能限制使用。
-
-**Code 入口**　按 Claude Code 的项目方式安装，确认技能在实际执行任务的机器和目录里可见。上传聊天技能不会替你授权本地文件夹。
+</details>
 
 ## 试一次
 
@@ -63,13 +54,34 @@ npx skills add Hyzenciaga/agent-management-tool-advisor
 | 多项目 | 能不能不挨个打开窗口，就看出哪个任务在等你回复？ |
 | 多台电脑 | 换一台设备后，能不能接手原来正在跑的任务？ |
 
-### 确认安装位置
+## 已整理的开发环境和工具
 
-Codex、Antigravity 和 DSH Web 查项目里的 `.agents/skills/`，Claude Code 查 `.claude/skills/`。打开里面的 `agent-management-tool-advisor/`，确认能看到 `SKILL.md` 和 `references/`。手动安装也可以[下载仓库](https://github.com/Hyzenciaga/agent-management-tool-advisor/archive/refs/heads/main.zip)，解压后去掉文件夹名末尾的 `-main`，再把整个文件夹放进对应目录。
+2027-01-01 核对 · [完整版本与来源](references/versions.md) · [运行方式](references/runtime.md) · [工具对比](references/choices.md)
 
-[选型规则](SKILL.md) · [各工具的安装位置和版本限制](references/native.md) · [候选项目对比](references/choices.md)
+| 开发环境（ADE） | 参考版本 |
+| --- | --- |
+| Codex | CLI [v0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0) |
+| Antigravity | App [v2.43.1](https://antigravity.google/docs/changelog/) · CLI [v1.6.7](https://antigravity.google/docs/changelog/?tab=cli) |
+| Claude Code | [v2.1.358](https://github.com/anthropics/claude-code/releases/tag/v2.1.358) |
+| Claude Desktop | [v20.12914.0](https://claude.com/docs/cowork/changelog) |
+| DeepSeek Harness | [v0.4.1-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1) (alpha) |
 
-[agents/openai.yaml](agents/openai.yaml) 是 OpenAI 客户端的可选配置，用来显示名称、短简介和默认提示词。各端共用的选型规则在 [SKILL.md](SKILL.md)。
+<details>
+<summary>查看 25 个工具及参考版本</summary>
+
+| 用途 | 工具与版本 |
+| --- | --- |
+| 项目与工作台 | Orca [v1.4.329](https://github.com/stablyai/orca/releases/tag/v1.4.329) · T3 Code [v0.1.18](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18) · Workmoor [0.1.21](https://github.com/Dannieeth/workmoor/blob/40fe29044f83a42d36d5a8a31bd990694b267738/apps/desktop/package.json) · Paseo [v0.23.3](https://github.com/getpaseo/paseo/releases/tag/v0.23.3) · Kettu [v0.2.4](https://github.com/KettuAI/Kettu/releases/tag/v0.2.4) |
+| 编辑器与终端 | Herdr [0.1.21](https://github.com/herdrdev/herdr-app/blob/c42f0c057fad334580d554fe04acb6085ef35fcd/CHANGELOG.md) · Okena [v0.50.1](https://github.com/contember/okena/releases/tag/v0.50.1) · Alma [0.4.3250](https://github.com/yetone/alma/blob/1cbd573bf4e6d80d50cabf693fad7a95ac470a6a/package.json) · Zed [v1.33.0](https://github.com/zed-industries/zed/releases/tag/v1.33.0) · tmux [3.8b](https://github.com/tmux/tmux/releases/tag/3.8b) · kitty [v0.51.1](https://github.com/kovidgoyal/kitty/releases/tag/v0.51.1) |
+| 协作与任务分发 | Multica [v0.19.2](https://github.com/multica-ai/multica/releases/tag/v0.19.2) · Codex Host [v0.71.0](https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.71.0) · Orchbee [v0.1.0-beta.38](https://github.com/i-need-token/orchbee/releases/tag/v0.1.0-beta.38) · Codync [v2.67.0](https://github.com/leepokai/Codync/releases/tag/v2.67.0) · Larkline [v0.10.0](https://github.com/luozhouyang/larkline/releases/tag/v0.10.0) · acpx [v0.28.0](https://github.com/openclaw/acpx/releases/tag/v0.28.0) |
+| 助手与入口 | OpenCode [v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0) · OpenClaw [v2026.12.26](https://github.com/openclaw/openclaw/releases/tag/v2026.12.26) · Hermes Agent [v1.1.2](https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2) · 知了 Desktop AI [v0.20.2](https://github.com/eccstartup/desktop-ai/releases/tag/v0.20.2) |
+| 验收、路由与记忆 | RigLock [v0.6.0](https://github.com/Wilson1030/riglock/releases/tag/v0.6.0) · Magpie [v0.1.8189](https://github.com/yetone/magpie/releases/tag/v0.1.8189) · déjà vu [v0.27.1](https://github.com/vshulcz/deja-vu/releases/tag/v0.27.1) · Mnemon [v1.0.1](https://github.com/mnemon-dev/mnemon/releases/tag/v1.0.1) |
+
+</details>
+
+Herdr 取更新日志，Alma 和 Workmoor 取源码中的包版本。版本号供对照，具体功能请看对应资料的核对依据。
+
+[选型规则](SKILL.md) · [安装与调用](references/native.md)
 
 ## 推荐自己的项目
 
