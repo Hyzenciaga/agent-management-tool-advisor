@@ -6,20 +6,13 @@
   <a href="https://hits.sh/github.com/Hyzenciaga/agent-management-tool-advisor/" title="Hits.sh"><img src="https://hits.sh/github.com/Hyzenciaga/agent-management-tool-advisor.svg?label=README%20views&amp;color=0f766e" alt="README views" height="26"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/topics/agent-skills"><img src="https://img.shields.io/badge/Agent%20Skill-0f766e?style=flat" alt="Agent Skill"></a>
-  <a href="https://github.com/topics/ade"><img src="https://img.shields.io/badge/ADE-0f766e?style=flat" alt="ADE"></a>
-  <a href="https://github.com/topics/orca"><img src="https://img.shields.io/badge/Orca-334155?style=flat" alt="Orca"></a>
-  <a href="https://github.com/topics/t3-code"><img src="https://img.shields.io/badge/T3%20Code-334155?style=flat" alt="T3 Code"></a>
-  <a href="https://github.com/topics/multica"><img src="https://img.shields.io/badge/Multica-334155?style=flat" alt="Multica"></a>
-</p>
+**多订阅、多 Agent、多项目、多台电脑，怎么选适合自己的开发工具？**
 
-**让你的 Agent 结合当前项目和主力开发环境，判断用现成功能、选管理工具，还是自己搭。**
+Advisor 让你的 Agent 结合当前任务、项目和主力开发环境，先判断现有功能能解决什么。还缺哪一步，再比较工具，或给出一份可以自己实现的开发方案。
 
-Advisor 内置两份调研。你的 Agent 可以直接对照，通常只需补查与你的版本或权限有关的差异。
-
-- **[开发环境与接口](references/runtime.md)**　比较 Codex、Antigravity、Claude Code、Claude Desktop 和 DeepSeek Harness。区分 CLI、聊天、桌面与 SDK，说明忙时消息何时送达、哪些上下文会保留、谁在等批准，以及结果怎么回到原任务。
-- **[管理工具与开源项目](references/choices.md)**　以 [Orca](https://github.com/stablyai/orca) 为参照，整理 [T3 Code](https://github.com/pingdotgg/t3code)、[Multica](https://github.com/multica-ai/multica) 等 24 个项目的适用场景、接入条件与局限。
+- **[5 个开发环境](references/runtime.md)**　比较 Codex、Claude Code、Claude Desktop、Antigravity 和 DeepSeek Harness 的 CLI、Chat、桌面端与 SDK，查清消息什么时候送达、上下文能否保留、谁来审批、结果回到哪里。
+- **[25 个工具](references/choices.md)**　按任务查 [Orca](references/tools/orca.md)、[T3 Code](references/tools/t3-code.md)、[Multica](references/tools/multica.md) 等项目。每个工具都列出接入条件、限制和验证办法。
+- **[选型方法](references/selection.md)**　先排除不满足硬条件的方案，再比较人工操作、费用和维护成本。一个助手够用时，保留现有做法。
 
 例如，想让另一个助手审代码时，能调用同一款模型、能看到未提交的改动、能把意见送回原来的对话，是三件需要分别确认的事。现成工具做不到时，Advisor 可以给你的 Agent 一份开发方案，列出能复用的接口、需要补写的部分和验收方法。
 
@@ -40,7 +33,7 @@ Advisor 内置两份调研。你的 Agent 可以直接对照，通常只需补�
 npx skills add Hyzenciaga/agent-management-tool-advisor
 ```
 
-如果 [Skills CLI](https://github.com/vercel-labs/skills) 提示选择，选当前客户端和项目范围。指定 Claude Code 可在末尾加 `-a claude-code`。其他入口见[安装说明](references/native.md)。
+如果 [Skills CLI](https://github.com/vercel-labs/skills) 提示选择，选当前客户端和项目范围。指定 Claude Code 可在末尾加 `-a claude-code`。其他入口见[安装说明](INSTALL.md)。
 
 </details>
 
@@ -93,13 +86,13 @@ npx skills add Hyzenciaga/agent-management-tool-advisor
 
 Herdr 取更新日志，Alma 和 Workmoor 取源码中的包版本。版本号供对照，具体功能请看对应资料的核对依据。
 
-[选型规则](SKILL.md) · [安装与调用](references/native.md)
+[Skill 指令](SKILL.md) · [接入方式对照](references/compatibility.md) · [集成与验收](references/recipes.md) · [安装与调用](INSTALL.md)
 
 ## 推荐自己的项目
 
 欢迎作者自荐，也欢迎使用者分享。哪怕只帮一小群人省掉一个步骤，也值得写进来。
 
-1. 打开 [community.md](references/community.md)，复制模板，在「已收录项目」下添加你的条目。修正已有项目可以直接编辑原条目。
+1. 按[贡献指南](CONTRIBUTING.md)中的模板添加工具，已有项目可以直接修正对应资料。
 2. 写清你和项目的关系、适合谁、什么情况下用不上，附一手资料和一个能复现的小测试。
 3. [提交 Pull Request](https://github.com/Hyzenciaga/agent-management-tool-advisor/compare)。请勿上传私有代码、凭证或未经脱敏的聊天记录。
 
