@@ -10,6 +10,8 @@
 | 仍有单独的 Cowork 模式 | 按[对应界面](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)确认可从哪些设备查看和继续任务 | 组织策略可能限制本机能力或让已有任务只读。跨端可见不保证本机步骤可执行 |
 | Code 标签、Runs on、分支、工作树、代码差异 | [Code 项目会话](https://code.claude.com/docs/en/desktop) 可选择本地、云环境，或连接 SSH、WSL | 确认运行端的目录、环境和依赖。本地 Git 项目可选择工作树，未提交修改需核实实际位置 |
 
+从外面访问 Mac mini 上的 Code 项目时，按[Claude Code 远程控制](claude-code.md)区分查看既有会话与允许远程新建任务。主机桌面端需保持打开并对指定目录启用相应能力。普通聊天的多端同步不能证明这些能力已经生效。
+
 ## 账号与用量
 
 在 [Settings → Usage](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) 中查本周期已用量和剩余时间。同一订阅下 Claude 聊天、桌面与 Claude Code 共用限额。换到 Code 前先核实登录身份，避免把 API 计费混入订阅额度。

@@ -4,6 +4,8 @@
 
 [Claude Desktop](ade/claude-desktop.md) 的普通 Chat 与 Cowork 暂无通用的原会话接管依据。桌面 Code 要查执行环境及会话标识，再对照 Claude Code 列。SDK 可发起新任务，仍需单独证明能写回指定的既有桌面会话。
 
+多台设备共同操作一台主机时，先查[远程连接与手机权限](remote-access.md)。下表只描述工具如何接入开发环境。
+
 ## 工作台与终端
 
 | 工具 | Codex | Claude Code | Antigravity | DeepSeek Harness | 决定性限制 |

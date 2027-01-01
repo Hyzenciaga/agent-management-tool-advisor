@@ -8,9 +8,18 @@
 | --- | --- | --- |
 | 恢复本地记录 | [`claude --resume ID`](https://code.claude.com/docs/en/sessions)，在原目录继续最近一条才用 `--continue` | 以会话 ID 和工作目录消除歧义。要保留原会话分支时另查分叉 |
 | 打开活跃后台任务 | [`claude attach ID`](https://code.claude.com/docs/en/cli-reference)。自 v2.1.285 起，支持的交互入口用 `--resume` 选中活跃后台会话时也可自动接入 | 保留后台进程。禁用 Agent View、非交互参数或旧版可能改变行为。不要另起两个写入进程 |
-| 从手机或网页接手本机 | 已有终端启用 [`/remote-control`](https://code.claude.com/docs/en/remote-control)。核对可用订阅、组织策略与在线主机，仅有 API key 不够 | 本地继续执行。手机能看见对话后，还需验证目标操作能否批准或拒绝 |
+| 从手机或网页控制本机任务 | 已有终端启用 [`/remote-control`](https://code.claude.com/docs/en/remote-control)。核对可用订阅、组织策略与在线主机，仅有 API key 不够 | 本地继续执行。手机能看见对话后，还需验证目标操作能否批准或拒绝 |
 | 从终端转桌面 | [`/desktop`](https://code.claude.com/docs/en/desktop) 按登录方式处理 | 订阅登录会保存会话、在桌面打开并结束终端交互。Console 或 API key 登录可出现复制会话或新建等选项 |
 | 云端执行 | [`claude --cloud "任务"`](https://code.claude.com/docs/en/claude-code-on-the-web) 新建云任务，`claude -p "追问" --cloud ID` 向已有云会话排队 | 云端有自己的文件环境。CLI 创建云任务不会把当前活跃本地进程搬过去 |
+
+### 从外面操作常开主机
+
+[Remote Control](https://code.claude.com/docs/en/remote-control) 让主机继续使用本地项目、工具和配置。笔记本浏览器用 claude.ai/code，手机用 Claude 应用的 Code 入口。两端可查看同一会话进度并追问。根据需求区分两种主机端操作。
+
+- 只控制已经运行的终端任务，在对应会话用 `/remote-control`，保留原进程。
+- 还要从外面新建任务，在主机目标目录运行并保留 `claude remote-control` 服务，或通过桌面 Code 开放指定文件夹并允许新建会话。远端选这台主机及目录。
+
+若使用自定义模型网关、第三方云平台端点或只有 API 密钥，先核实原生远控限制。缺少原生路径时，按[远程访问](../remote-access.md)评估已获准的终端方案。不要为远控擅自更换登录或网关。
 
 ## 账号与用量
 

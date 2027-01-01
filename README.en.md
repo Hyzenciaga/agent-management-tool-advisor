@@ -48,7 +48,7 @@ If the [Skills CLI](https://github.com/vercel-labs/skills) prompts you, select y
 
 Start in your project. Advisor uses the current task, authorized project files and relevant memory available to the host. It does not search private chats, scan unrelated projects or install recommended tools. If the client cannot access files, give it one short, sanitized example.
 
-> I use Claude Code. I need to approve a running task from my phone over lunch. My laptop stays awake.
+> Codex and Claude Code run on a Mac mini at home. When I’m out, I want to review code and start tasks from my laptop. After I close the lid, I still want to check progress, reply and approve actions on my phone. What’s the simplest setup?
 
 Expect a recommendation, a reason and one check. If the current setup is enough, Advisor stops there. For a build plan, ask it to turn the missing step into an implementation task for your agent.
 
@@ -57,7 +57,7 @@ Expect a recommendation, a reason and one check. If the current setup is enough,
 | Multiple agents | Would independent work save more time than handoffs and review cost? |
 | Multiple subscriptions | Which tools can use the plans you already pay for? |
 | Multiple projects | Can you spot the session waiting for a reply without opening every window? |
-| Multiple machines | Can you return to the running task from another device? |
+| [Remote access from a laptop and phone](references/remote-access.md) | How can I keep tasks running at home, work remotely from my laptop and use my phone to track progress and approve actions? |
 
 ## Development environments and tools
 

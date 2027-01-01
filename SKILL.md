@@ -1,6 +1,6 @@
 ---
 name: agent-management-tool-advisor
-description: 为用户的项目选择 AI 开发环境和 Agent 管理工具。判断现有 CLI、Chat、桌面端或 SDK 能否解决多订阅、多项目、跨设备、排队、会话交接及多 Agent 协作需求，比较 Orca、T3 Code、Multica 等方案或设计最小集成。Use for agent tooling decisions, client comparisons and integration planning. 普通编码任务不触发。
+description: 为用户的项目选择 AI 开发环境和 Agent 管理工具。判断现有 CLI、Chat、桌面端或 SDK 能否解决多订阅、多项目、常开主机与手机远控、排队、会话交接及多 Agent 协作需求，比较 Orca、T3 Code、Multica 等方案或设计最小集成。Use for agent tooling decisions, remote access, client comparisons and integration planning. 普通编码任务不触发。
 ---
 
 # Agent Management Tool Advisor
@@ -14,6 +14,8 @@ description: 为用户的项目选择 AI 开发环境和 Agent 管理工具。�
 - 不翻查私人对话、凭据、原始日志或无关目录，不向外发送项目内容和记忆。无法读取时依据已有描述，说明影响结论的假设。默认不提问。只有答案会改变首选或授权范围时，先给能确定的判断，再问一个最关键的问题。完全没有线索时问「你平常在哪个工具里做什么，最想省掉哪一步？」
 
 ## 按需要查资料
+
+遇到「多台电脑」「出门用笔记本」「手机遥控」先读[常开主机与远程访问](references/remote-access.md)。先确定任务跑在哪台机器，笔记本和手机各要做什么。已有常开主机时优先保留原进程。按实际设备说明各自怎么连。涉及手机和笔记本时，给出笔记本合盖后手机仍能操作的验证方法。只有明确要换执行机或离线在另一台电脑跑时，才评估迁移。
 
 1. **先判执行者数量。** 规则明确就用现有命令或测试。一次改动、串行排查、共享可变文件且可直接验收的任务，通常保留一个助手。只有独立交付且并行收益明确、需要独立复核或另一端有必要能力时才增加执行者。长任务、多窗口、多订阅本身都不构成理由。没有剩余问题就用两三句给做法和验收点，停止查表。用户要求的横评仍按指定范围回答。
 2. **按真实入口核对原生能力。** 已知环境直达 [Codex](references/ade/codex.md)、[Claude Code](references/ade/claude-code.md)、[Claude Desktop](references/ade/claude-desktop.md)、[Antigravity](references/ade/antigravity.md)、[DeepSeek Harness](references/ade/deepseek-harness.md)。跨环境先看[入口对照](references/runtime.md)。只需通知、排队、找会话或远程批准时保持原执行者。原生已满足就停。

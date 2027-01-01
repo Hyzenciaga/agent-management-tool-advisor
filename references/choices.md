@@ -12,13 +12,16 @@
 | 并行开发且不互相覆盖 | 拆工作树、测试数据与端口，限制写入 | 任务派发与完成事件看 [Orca](tools/orca.md)。跨设备线程看 [T3 Code](tools/t3-code.md)。本机桌面优先且愿自行维护看 [Workmoor](tools/workmoor.md) |
 | 导入旧 CLI 记录继续工作 | 按原生会话 ID 恢复 | 按项目批量导入看 [T3 Code](tools/t3-code.md) 或 [Workmoor](tools/workmoor.md)。要保留运行中终端先查 [Orca](tools/orca.md) 的具体菜单行为 |
 
-## 多台设备与消息入口
+## 常开主机、笔记本与手机远控
+
+先按[远程访问](remote-access.md)确认任务在哪台机器上跑、笔记本和手机各能做什么。若用户只说「关电脑」，区分外出笔记本与实际执行主机。
 
 | 需要完成的操作 | 先查现有做法 | 有缺口时按条件选择 |
 | --- | --- | --- |
-| 手机查看改动或批准本机任务 | 原生配对、在线主机、实际批准权限 | 工作台线程看 [T3 Code](tools/t3-code.md)。多端连接常驻服务看 [Paseo](tools/paseo.md)。分屏与流程检查点看 [Kettu](tools/kettu.md)。已有 Herdr 要对话视图看 [Alma](tools/alma.md) |
+| Mac mini 常驻，笔记本外出工作，手机随时遥控 | 先核对主力 ADE 的原生远控，手机能否脱离笔记本单独连接 | 多项目和终端看 [Orca](tools/orca.md)。集中对话及推送看 [T3 Code](tools/t3-code.md)。笔记本 SSH 和手机另连同一服务看 [Paseo](tools/paseo.md) |
+| 手机查看差异、答复、审批或新开任务 | 分别验证主动查看、后台通知、实际批准权与发起新任务的权限 | 差异与审批看 [Kettu](tools/kettu.md)。终端操作看 [Herdr](tools/herdr.md)。已有 Herdr 要图形对话看 [Alma](tools/alma.md) |
 | 从飞书或其他聊天入口派发 | 先核资料允许进入的渠道、触发人和执行账号 | 飞书直连开发机看 [Larkline](tools/larkline.md)。按频道、话题和发言人分配上下文看 [OpenClaw](tools/openclaw.md)。跨端复用个人步骤看 [Hermes Agent](tools/hermes-agent.md) |
-| 电脑关闭后继续执行 | 先确认是否有另一台获准且能取得材料的主机或云环境 | 没有可运行环境时停止。换一个远程客户端无法维持已关机主机上的进程 |
+| 原执行主机也要关机，任务仍要继续 | 先确认是否有另一台获准且能取得材料的主机或云环境 | 没有可运行环境时停止。换一个远程客户端无法维持已关机主机上的进程 |
 | 从桌面选区发起分析 | 手动复制目标片段，限制内容范围 | 高度依赖 Mac 选区、语音或屏幕输入时看 [知了 Desktop AI](tools/zhiliao.md) 的平台和权限要求 |
 
 ## 协作、调度与验收

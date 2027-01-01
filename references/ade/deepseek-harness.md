@@ -10,6 +10,8 @@
 | `dsh headless` | 以当前工作目录和 profile 执行，默认不读取图形端持久保存的登录与密钥 | 按[启动器](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/apps/cli/README.md)和[内置配置](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/packages/util/official-bundles/src/bundles.ts)核对已安装的 profile。不能仅凭 `dsh` 可用就推断已有 `tui` 或第三方桥 |
 | [Python SDK](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/docs/user/guide/python-sdk.md) / [`dsh acp`](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/packages/acp/acp/README.md) | SDK 管理执行，ACP 供外部客户端驱动，可续会话和接 MCP | 核对编辑器适配、权限提示由谁处理，以及目标会话是否属于同一运行环境 |
 
+需要多端控制时，让获准的主机运行 Web 服务，笔记本和手机分别访问同一服务。按[浏览器配对](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/packages/client/remote-connection/README.md)核对地址可达性与设备授权。配对只建立浏览器访问权限，不能让局域网地址自动在蜂窝网络上可达。后台推送及目标动作审批需另验。
+
 ## 账号与用量
 
 在 [Settings → Models](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.4.1-alpha.1/docs/user/guide/providers.md) 核对提供方、模型和端点。图形端与 headless 可能使用不同认证配置。剩余额度和费用以实际提供方的账户记录为准。只需识别来源，无需读取密钥。

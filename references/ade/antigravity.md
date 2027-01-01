@@ -11,6 +11,10 @@
 | 手机或浏览器操作本机 | [Remote Control](https://antigravity.google/docs/remote-control/) 连接已启用的 App 或 CLI，受账号和组织策略限制 | `/remote-control` 随原 CLI 实例退出而结束。`agy remote-control start` 注册后台实例，仍需主机开机，不能假定接入之前的交互进程 |
 | 本机关机后执行 | [Remote Agents](https://antigravity.google/docs/remote-agents/) 在托管环境运行 | 确认项目可进入云端，依赖和未提交材料可从该环境取得 |
 
+### 常开主机
+
+[Remote Control](https://antigravity.google/docs/remote-control/) 允许笔记本浏览器和移动端连接主机上的 App 或 CLI。App 可查看会话和产物、启动任务。交互 CLI 的远程界面能显示工具执行和差异、回应确认或追问。需要长期可用的独立执行入口时再评估后台实例。外出前核对两端选中的主机、项目和会话，避免误连托管环境。
+
 ## 账号与用量
 
 在 CLI 用 [`/usage` 或 `agy usage`](https://antigravity.google/docs/cli/commands/usage/) 看模型额度和重置时间。支持的 ACP 编辑器可在对话里发 `/usage`。Gemini API key 登录不支持 `agy usage`，要在对应的 Google AI Studio 账号查用量。
